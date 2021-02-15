@@ -7,9 +7,19 @@ date 01-01-14
 ```
 ### Sign with signtool
 ```
-signtool sign /f cert.pfx driver.sys
+signtool sign /ac ca.cer /f cert.pfx driver.sys
 ```
 ### Specify password if pfx file is protected
 ```
-signtool sign /f cert.pfx /p <password> driver.sys
+signtool sign /ac ca.cer /f cert.pfx /p <password> driver.sys
+```
+#Driver Loading
+## load and start with sc (admin priv)
+### Create Service
+```
+sc create <driver name> binPath=<driver path> type=kernel
+```
+### Start Service
+```
+sc start <driver name>
 ```
