@@ -1,8 +1,15 @@
 # Driver Sign
 
 ## Offline Driver signing
-### Set correct time with admin Pri for cert and Sign with signtool
+### Set correct time with admin Pri for cert
 ```
 date 01-01-14
-signtool sign /ac ca.cer /f cert.pfx driver.sys
+```
+### Sign with signtool
+```
+signtool sign /f cert.pfx driver.sys
+```
+### Specify password if pfx file is protected
+```
+signtool sign /f cert.pfx /p <password> driver.sys
 ```
